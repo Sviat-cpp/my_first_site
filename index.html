@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Зимова Казка — магазин новорічних прикрас</title>
+<meta name="description" content="Новорічні ялинки, іграшки та прикраси з доставкою по Україні.">
+<style>
+:root{--bg:#fff9f5;--card:#fff;--text:#1f2a37;--muted:#6b7280;--red:#c8102e;--green:#0f5132;--gold:#e0a526;--line:#eadfd8;--shadow:0 6px 24px rgba(31,42,55,.08)}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1a17;--card:#17261f;--text:#f3efe9;--muted:#a3b3ab;--line:#26382f;--shadow:0 6px 24px rgba(0,0,0,.4)}}
+*{box-sizing:border-box;margin:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.5}
+a{color:inherit;text-decoration:none}
+header{position:sticky;top:0;z-index:20;background:var(--green);color:#fff;box-shadow:0 2px 12px rgba(0,0,0,.2)}
+.bar{max-width:1200px;margin:auto;padding:12px 20px;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.logo{font-size:1.35rem;font-weight:800;letter-spacing:.3px}
+nav{display:flex;gap:6px;flex:1;flex-wrap:wrap}
+nav a{padding:8px 14px;border-radius:999px;font-weight:600;font-size:.95rem;opacity:.9;transition:.2s}
+nav a:hover{background:rgba(255,255,255,.15)}
+nav a.active{background:#fff;color:var(--green);opacity:1}
+.cart{background:var(--gold);color:#3a2a00;border:0;padding:9px 16px;border-radius:999px;font-weight:700;cursor:pointer;font-size:.95rem}
+.hero{background:linear-gradient(135deg,#0f5132,#c8102e);color:#fff;text-align:center;padding:56px 20px;position:relative;overflow:hidden}
+.hero h1{font-size:clamp(1.8rem,5vw,3rem);margin-bottom:10px}
+.hero p{max-width:560px;margin:0 auto 22px;opacity:.92}
+.hero .btn{display:inline-block;background:var(--gold);color:#3a2a00;padding:12px 26px;border-radius:999px;font-weight:700}
+.flake{position:absolute;top:-30px;color:rgba(255,255,255,.7);animation:fall linear infinite;pointer-events:none}
+@keyframes fall{to{transform:translateY(420px) rotate(360deg)}}
+main{max-width:1200px;margin:auto;padding:36px 20px 60px}
+h2{font-size:1.7rem;margin-bottom:6px}
+.sub{color:var(--muted);margin-bottom:26px}
+.grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;transition:transform .2s}
+.card:hover{transform:translateY(-4px)}
+.pic{height:150px;display:grid;place-items:center;font-size:4.2rem}
+.info{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.info h3{font-size:1rem}
+.info p{font-size:.85rem;color:var(--muted);flex:1}
+.row{display:flex;align-items:center;justify-content:space-between;margin-top:8px}
+.price{font-weight:800;font-size:1.1rem;color:var(--red)}
+.add{background:var(--green);color:#fff;border:0;border-radius:10px;padding:8px 12px;font-weight:600;cursor:pointer}
+.add:hover{background:var(--red)}
+.perks{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin-top:44px}
+.perk{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;text-align:center}
+.perk b{display:block;font-size:1.8rem}
+footer{background:var(--green);color:#d7e8de;text-align:center;padding:26px 20px;font-size:.9rem}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,100px);background:var(--text);color:var(--bg);padding:12px 20px;border-radius:12px;transition:.3s;z-index:50;max-width:90%}
+.toast.show{transform:translate(-50%,0)}
+.page{display:none}.page.active{display:block}
+@media (max-width:560px){.grid{grid-template-columns:repeat(2,1fr);gap:12px}.pic{height:110px;font-size:3.2rem}.info{padding:10px}.add{padding:7px 9px;font-size:.85rem}.bar{gap:10px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <a href="#home" class="logo">🎄 Зимова Казка</a>
+    <nav id="nav">
+      <a href="#trees" data-p="trees">Ялинки</a>
+      <a href="#toys" data-p="toys">Іграшки</a>
+      <a href="#decor" data-p="decor">Прикраси</a>
+    </nav>
+    <button class="cart" id="cartBtn">🛒 Кошик: <span id="cnt">0</span> · <span id="sum">0</span> ₴</button>
+  </div>
+</header>
+
+<section class="hero">
+  <h1>Створіть новорічний настрій ✨</h1>
+  <p>Ялинки, ялинкові іграшки та святкові прикраси. Безкоштовна доставка від 1500 ₴.</p>
+  <a class="btn" href="#trees">До покупок</a>
+</section>
+
+<main>
+  <section class="page" id="trees"><h2>🎄 Ялинки</h2><p class="sub">Штучні та настільні ялинки на будь-який інтер'єр</p><div class="grid" data-list="trees"></div></section>
+  <section class="page" id="toys"><h2>🔔 Ялинкові іграшки</h2><p class="sub">Скло, дерево та текстиль — ручна робота та класика</p><div class="grid" data-list="toys"></div></section>
+  <section class="page" id="decor"><h2>🕯️ Інші прикраси</h2><p class="sub">Гірлянди, вінки та все для затишку вдома</p><div class="grid" data-list="decor"></div></section>
+  <div class="perks">
+    <div class="perk"><b>🚚</b>Доставка по Україні</div>
+    <div class="perk"><b>🎁</b>Подарункова упаковка</div>
+    <div class="perk"><b>↩️</b>Обмін протягом 14 днів</div>
+    <div class="perk"><b>💳</b>Оплата при отриманні</div>
+  </div>
+</main>
+
+<footer>© 2026 Зимова Казка · Щасливого Нового року! 🎅</footer>
+<div class="toast" id="toast"></div>
+
+<script>
+const DATA={
+trees:[
+["Ялинка класична 150 см","Зелена, пухнаста, 480 гілок","🎄",1890,"#d9f0e0"],
+["Ялинка класична 180 см","Густа хвоя, металева підставка","🎄",2490,"#d9f0e0"],
+["Ялинка преміум 210 см","Литі гілки PE, як жива","🌲",4290,"#cfe8d5"],
+["Біла засніжена 150 см","Ефект свіжого снігу","🌲",2690,"#e6f1fb"],
+["Настільна міні 60 см","Ідеальна для офісу та кухні","🎄",590,"#e3f5e6"],
+["Ялинка зі світлодіодами 120 см","Вбудована гірлянда, 8 режимів","✨",2190,"#fdf1c9"],
+["Срібляста 180 см","Блискуча глянцева хвоя","🌲",2790,"#e8ecf2"],
+["Ялинка-конус тонка 210 см","Економить місце, елегантна","🌲",3190,"#d9f0e0"],
+["Лита ялинка Карпатська 240 см","Для просторих вітальень","🌲",5890,"#cfe8d5"],
+["Ялинка в мішковині 90 см","Еко-стиль, у вазоні з джуту","🎄",1290,"#efe6d6"]],
+toys:[
+["Куля скляна червона","Ручний розпис, 8 см","🔴",89,"#fde1e4"],
+["Набір куль «Золото», 12 шт","Матові та глянцеві, 6 см","🟡",490,"#fdf1c9"],
+["Дід Мороз","Текстильна іграшка, 14 см","🎅",179,"#fde1e4"],
+["Сніговик","Скляний, розписаний вручну","⛄",159,"#e6f1fb"],
+["Олень Рудольф","Дерев'яний, з дзвіночком","🦌",139,"#efe6d6"],
+["Ангелочок","Порцелянова фігурка","👼",199,"#f6ecff"],
+["Зірка на верхівку","Золота, з блискітками","⭐",249,"#fdf1c9"],
+["Шишка засніжена","Набір 6 шт, натуральні","🌰",129,"#efe6d6"],
+["Совушка","В'язана, з хутряними вушками","🦉",169,"#f1e8dd"],
+["Дзвіночок","Латунний, з бантом","🔔",119,"#fdf1c9"]],
+decor:[
+["Гірлянда LED 10 м","Теплий білий, 8 режимів","💡",390,"#fdf1c9"],
+["Вінок на двері","Хвоя, шишки, червоні ягоди","🎍",690,"#d9f0e0"],
+["Дощик золотий 3 м","Набір з 4 шт","🎀",99,"#fdf1c9"],
+["Свічки «Зимовий ліс»","Ароматичні, набір 3 шт","🕯️",320,"#f1e8dd"],
+["Шкарпетка для подарунків","Фетр, з вишивкою","🧦",149,"#fde1e4"],
+["Скатертина новорічна","Льон, 140×200 см","🎁",590,"#e3f5e6"],
+["Проєктор сніжинок","Лазерний, для кімнати","❄️",799,"#e6f1fb"],
+["Адвент-календар","Дерев'яний, 24 віконця","📅",890,"#efe6d6"],
+["Штучний сніг-спрей","Для вікон та дзеркал, 250 мл","☃️",119,"#e6f1fb"],
+["Подарункова упаковка","Набір: папір, стрічка, бірки","🎁",199,"#fde1e4"]]
+};
+let cart={n:0,sum:0};
+const fmt=n=>n.toLocaleString("uk-UA");
+for(const k in DATA){
+  document.querySelector(`[data-list="${k}"]`).innerHTML=DATA[k].map(p=>`
+  <article class="card"><div class="pic" style="background:${p[4]}" aria-hidden="true">${p[2]}</div>
+  <div class="info"><h3>${p[0]}</h3><p>${p[1]}</p>
+  <div class="row"><span class="price">${fmt(p[3])} ₴</span>
+  <button class="add" data-n="${p[0]}" data-p="${p[3]}">У кошик</button></div></div></article>`).join("");
+}
+const toast=document.getElementById("toast");let t;
+document.addEventListener("click",e=>{
+  const b=e.target.closest(".add");if(!b)return;
+  cart.n++;cart.sum+=+b.dataset.p;
+  cnt.textContent=cart.n;sum.textContent=fmt(cart.sum);
+  toast.textContent="✅ Додано: "+b.dataset.n;toast.classList.add("show");
+  clearTimeout(t);t=setTimeout(()=>toast.classList.remove("show"),1800);
+});
+cartBtn.onclick=()=>{toast.textContent=cart.n?`У кошику ${cart.n} шт. на суму ${fmt(cart.sum)} ₴`:"Кошик порожній";toast.classList.add("show");clearTimeout(t);t=setTimeout(()=>toast.classList.remove("show"),2200)};
+function route(){
+  const h=(location.hash||"#trees").slice(1);
+  const id=["trees","toys","decor"].includes(h)?h:"trees";
+  document.querySelectorAll(".page").forEach(s=>s.classList.toggle("active",s.id===id));
+  document.querySelectorAll("#nav a").forEach(a=>a.classList.toggle("active",a.dataset.p===id));
+  if(location.hash&&h!=="home")document.querySelector("main").scrollIntoView({behavior:"smooth"});
+}
+addEventListener("hashchange",route);route();
+for(let i=0;i<18;i++){const f=document.createElement("span");f.className="flake";f.textContent="❄";
+  f.style.cssText=`left:${Math.random()*100}%;font-size:${10+Math.random()*16}px;animation-duration:${5+Math.random()*7}s;animation-delay:${-Math.random()*10}s`;
+  document.querySelector(".hero").appendChild(f)}
+</script>
+</body>
+</html>
